@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photovoice Synectics Station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: contact-sheet station . Palette from the PSU brand guide: Forest Green and PSU Green. */
+:root{--bg:#eaf3fa;--surface:#fff;--ink:#213921;--muted:#475a40;--line:#c9d3bb;--accent:#213921;--accent-ink:#fff;--hi:#213921;--hi-ink:#fff;--psu:#6d8d24;--soft:#e8efcf;--focus:#213921;
+--display:"Patrick Hand","Segoe Print","Comic Sans MS",cursive;--body:"Open Sans","Segoe UI",Arial,sans-serif;--title:#213921;--band:#c9d9b8;--wall:#c3d8ea;--navy:#1f3a5f;--faint:#8c9686;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f190f;--surface:#192619;--ink:#eef3e4;--muted:#b4c3a6;--line:#33473a;--accent:#b8d08a;--accent-ink:#14210f;--hi:#b8d08a;--hi-ink:#14210f;--title:#dbe8c4;--band:#16231a;--wall:#1a2a38;--navy:#8fb0d8;--faint:#7f8f78;--soft:#26381f;--focus:#b8d08a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f190f;--surface:#192619;--ink:#eef3e4;--muted:#b4c3a6;--line:#33473a;--accent:#b8d08a;--accent-ink:#14210f;--hi:#b8d08a;--hi-ink:#14210f;--title:#dbe8c4;--band:#16231a;--wall:#1a2a38;--navy:#8fb0d8;--faint:#7f8f78;--soft:#26381f;--focus:#b8d08a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body);font-weight:400}
+h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--title);text-wrap:balance;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:linear-gradient(180deg,var(--band) 0%,var(--bg) 100%)}
+.squig{height:14px;background:var(--psu);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='14' viewBox='0 0 260 14'%3E%3Cpath d='M0 8 C12 2 26 2 38 7 S62 13 76 6 S100 1 118 8 S142 13 158 5 S186 2 200 8 S232 12 260 8' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0/260px 14px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='14' viewBox='0 0 260 14'%3E%3Cpath d='M0 8 C12 2 26 2 38 7 S62 13 76 6 S100 1 118 8 S142 13 158 5 S186 2 200 8 S232 12 260 8' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0/260px 14px}
+.top{max-width:1400px;margin:0 auto;padding:30px 20px 26px;display:grid;gap:14px}
+.top h1{font-family:"Patrick Hand","Segoe Print","Comic Sans MS",cursive;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(2.3rem,5.8vw,3.8rem)}
+.top p{margin:0;max-width:68ch;color:var(--muted)}
+.top .def{background:var(--surface);border-radius:10px;padding:14px 16px;color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 32px;align-items:center}
+@media (max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
+.how{display:flex;flex-direction:column;gap:14px;font-size:1.1rem;font-weight:600;padding:0;margin:4px 0 0;list-style:none;counter-reset:s}
+.how li{counter-increment:s}
+.how li::before{content:counter(s);display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--title);color:var(--bg);font-size:.85em;margin-right:8px}
+</style>
+<div class="band"><header class="top">
+  <h1>Photovoice Synectics Station</h1>
+  <div class="intro">
+  <p class="def">Synectics comes from the Greek word meaning "the joining together of different and apparently irrelevant elements." Practicing synectics can help break mental blocks by shaking up old ways of thinking to spark innovative approaches to challenges.</p>
+  <ol class="how">
+    <li>Grab a prompt card</li>
+    <li>Attach a photo that completes the first half of the sentence</li>
+    <li>Write a few words to finish the sentence</li>
+  </ol>
+  </div>
+</header></div>
+<div class="squig" aria-hidden="true"></div>
+
+<style>
+.setup{max-width:1400px;margin:10px auto 0;padding:0 20px}
+.setup details{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.setup summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.setup summary::after{content:"Open";color:var(--ink);text-decoration:underline;font-weight:600}
+.setup details[open] summary::after{content:"Close"}
+.setup .body{padding:4px 16px 16px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.setup h3{font-size:1.1rem;margin-bottom:6px}
+.setup p{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;cursor:pointer;display:block}
+.drop.over{border-color:var(--ink);background:var(--soft)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+.setup textarea{width:100%;min-height:210px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{border-color:var(--psu)}
+.btn.primary:disabled{opacity:.45;cursor:not-allowed}
+.status{font-size:.9rem;color:var(--muted);margin-top:6px}
+</style>
+<section class="setup" aria-label="Facilitator setup">
+  <details id="setupBox">
+    <summary>Facilitator setup: change the photos or edit the prompts</summary>
+    <div class="body">
+      <div>
+        <h3>Photos</h3>
+        <p>The station already holds your 13 photos. To swap in different ones, choose or drop new photos here. They stay on this computer and are not uploaded anywhere.</p>
+        <label class="drop" id="drop">
+          <input type="file" id="files" accept="image/*" multiple>
+          <strong>Choose photos</strong> or drop them here
+        </label>
+        <div class="row"><button class="btn" id="clearPhotos" type="button">Restore the original 13 photos</button></div>
+        <div class="status" id="photoStatus" role="status"></div>
+      </div>
+      <div>
+        <h3>Prompt cards</h3>
+        <p>One prompt per line. Write the first half of the sentence; the photo completes it.</p>
+        <textarea id="promptText" aria-label="Prompt cards, one per line"></textarea>
+        <div class="row">
+          <button class="btn primary" id="savePrompts" type="button">Update cards</button>
+          <button class="btn" id="resetPrompts" type="button">Restore original prompts</button>
+        </div>
+        <div class="status" id="promptStatus" role="status"></div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<style>
+.main{max-width:1400px;margin:0 auto;padding:22px 20px;display:grid;gap:26px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;gap:26px;min-width:0}
+.step h2{text-transform:uppercase;letter-spacing:.03em;font-size:1.7rem;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step h2 span{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--hi);color:var(--hi-ink);font-size:.8em}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{min-height:112px;border-radius:10px;border:2px solid #1f3a5f;background:#1f3a5f;color:#fff;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .n{font-family:var(--display);font-size:2.4rem;font-weight:400;line-height:1;color:#fff}
+.card .t{display:none;font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.2}
+.card .hint{font-size:.8rem;opacity:.7}
+.card[aria-pressed="true"]{background:var(--surface);color:var(--ink);border-color:var(--ink);box-shadow:0 0 0 4px var(--psu)}
+.card[aria-pressed="true"] .t{display:block}
+.card[aria-pressed="true"] .n,.card[aria-pressed="true"] .hint{display:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.thumb{position:relative;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--surface);aspect-ratio:1/1}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 4px var(--psu)}
+.thumb .tag{position:absolute;left:4px;bottom:4px;font-size:.7rem;font-weight:600;background:rgba(0,0,0,.6);color:#fff;border-radius:4px;padding:1px 6px}
+.tog{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-weight:600;cursor:pointer}
+.tog input{width:1.2em;height:1.2em;accent-color:var(--psu)}
+.gallery.showd{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.gallery.showd .thumb{aspect-ratio:auto;display:grid;grid-template-rows:auto 1fr;text-align:left;background:var(--surface);border-color:var(--line)}
+.gallery.showd .thumb[aria-pressed="true"]{border-color:var(--ink)}
+.gallery.showd .thumb img{height:210px;background:var(--bg)}
+.thumb .d{padding:10px;font-size:1rem;line-height:1.4;color:var(--ink)}
+.desc{font-size:1rem;line-height:1.4;color:var(--ink);background:var(--bg);border-radius:8px;padding:10px}
+.desc b{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field textarea,.field input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.field textarea{min-height:84px;resize:vertical}
+.field .count{font-size:.85rem;color:var(--muted);text-align:right}
+.two{display:grid;gap:12px}
+</style>
+<main class="main">
+  <div class="steps">
+    <section class="step" aria-labelledby="h1">
+      <h2 id="h1"><span>1</span>Grab a prompt card</h2>
+      <div class="deck" id="deck"></div>
+      <div class="row"><button class="btn" id="randomCard" type="button">Draw a random card</button></div>
+    </section>
+    <section class="step" aria-labelledby="h2">
+      <h2 id="h2"><span>2</span>Attach a photo</h2>
+      <label class="tog" for="showDesc"><input type="checkbox" id="showDesc"> Show photo descriptions</label>
+      <div class="gallery" id="gallery"></div>
+    </section>
+    <section class="step" aria-labelledby="h3">
+      <h2 id="h3"><span>3</span>Finish the sentence</h2>
+      <div class="two">
+        <div class="field">
+          <label for="because">Write a few words</label>
+          <textarea id="because" maxlength="140" placeholder="because..."></textarea>
+          <div class="count" id="count">0 / 140</div>
+        </div>
+        <div class="field">
+          <label for="who">Your initials (optional)</label>
+          <input id="who" type="text" maxlength="5" autocomplete="off" placeholder="e.g. JM">
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <style>
+  .print{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+  @media (max-width:900px){.print{position:static}}
+  .print .label{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .stem{font-family:var(--display);color:var(--title);font-size:1.8rem;font-weight:400;line-height:1.1;min-height:1.2em}
+  .stem.empty{color:var(--muted);font-weight:500}
+  .ph{color:var(--faint)}
+  .frame{aspect-ratio:1/1;border-radius:8px;background:var(--bg);border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;color:var(--muted);text-align:center;padding:8px}
+  .frame img{width:100%;height:100%;object-fit:contain;display:block}
+  .ending{font-size:1.15rem;min-height:1.5em;overflow-wrap:anywhere}
+  .ending b{font-family:var(--display);font-weight:400;font-size:1.25em;color:var(--title)}
+  .by{font-size:.9rem;color:var(--muted)}
+  </style>
+  <aside class="print" aria-label="Your sentence so far">
+    <div class="label">Your sentence</div>
+    <div class="stem empty" id="pvStem">Pick a prompt card</div>
+    <div class="frame" id="pvFrame">Pick a photo</div>
+    <div class="desc" id="pvDesc" hidden></div>
+    <div class="ending empty" id="pvEnd"><b>because</b> your words go here</div>
+    <div class="by" id="pvBy"></div>
+    <div class="row">
+      <button class="btn primary" id="post" type="button" disabled>Add to the wall</button>
+      <button class="btn" id="copy" type="button" disabled>Copy sentence</button>
+    </div>
+    <div class="status" id="postStatus" role="status"></div>
+  </aside>
+</main>
+
+<style>
+.squig.navy{background:var(--navy)}
+.wallband{background:linear-gradient(180deg,var(--bg) 0%,var(--wall) 100%);min-height:440px;margin-top:-1px}
+.wallwrap{max-width:1400px;margin:0 auto;padding:22px 20px 56px}
+.wallhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.wallhead h2{text-transform:uppercase;letter-spacing:.03em;font-size:1.9rem}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto auto 1fr}
+.post .s{padding:14px 14px 12px}
+.post img{width:100%;height:380px;object-fit:contain;background:var(--bg);display:block}
+.post .cap{padding:12px;display:grid;gap:6px;align-content:start}
+.post .s{font-family:var(--display);color:var(--title);font-size:1.35rem;font-weight:400;line-height:1.15}
+.post .e{overflow-wrap:anywhere}
+.post .who{font-size:.85rem;color:var(--muted)}
+.post .rm{justify-self:start;border:0;background:none;color:var(--muted);cursor:pointer;padding:0;text-decoration:underline;font-size:.85rem}
+.emptywall{border:2px dashed var(--line);border-radius:10px;padding:28px;color:var(--muted);text-align:center}
+</style>
+<div class="squig navy" style="margin-top:30px" aria-hidden="true"></div>
+<div class="wallband">
+<section class="wallwrap" aria-labelledby="hw">
+  <div class="wallhead">
+    <h2 id="hw">The wall <span id="wallCount" style="font-size:.6em;color:var(--muted);font-weight:400"></span></h2>
+    <button class="btn" id="clearWall" type="button">Clear the wall</button>
+  </div>
+  <div class="wall" id="wall"></div>
+</section>
+</div>
+
+<script>
+(function(){
+  var STARTER = [
+    "Broaching reminds me of",
+    "Rupture and repair is like",
+    "Our last week of classes is",
+    "My positionality in the counseling room is",
+    "This year is",
+    "Therapy school is",
+    "My counseling approach is",
+    "Healing is",
+    "Self-care for me looks like",
+    "Access looks like",
+    "Something I'm unlearning is"
+  ];
+  var KEY = "photovoice-prompts-v3";
+  var prompts = STARTER.slice();
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (Array.isArray(saved) && saved.length) prompts = saved; } catch(e){}
+
+  var photos = [], uploaded = false, selP = -1, selI = -1, wall = [];
+  var $ = function(id){ return document.getElementById(id); };
+
+  var NAMES = ["Capitol dome above magnolia trees", "Chapel built into red rock cliffs", "Iron fence with a spider web", "Rock pillar in a canyon", "Bison grazing on a prairie", "Pink hotel with balconies and a palm tree", "Hands building with colored blocks", "Child in a graduation cap at a parade", "Button that reads You are blank adjective", "Wrestling ring under stage lights", "Whiteboard covered in scribbled words", "Day of the Dead altar", "Person lying on the floor under scattered papers"];
+  var DESC = [
+    "The white dome of the U.S. Capitol rises above dense green magnolia trees dotted with small white blossoms. The sky is pale gray-blue.",
+    "A small modern chapel with a tall, narrow cross-shaped opening is built into red rock cliffs. Gray-green desert shrubs fill the foreground under a cloudy sky.",
+    "A close view of a black wrought-iron fence with pointed tips and rows of curled scrollwork. Behind it, a spider web glistens over green water and a misty gray sky.",
+    "A tall pillar of layered orange and cream sandstone stands at the edge of a wide canyon. Green scrub covers the slopes below and clouds fill the sky.",
+    "A dark brown bison grazes alone on a wide, flat grassland under a deep blue sky with thin streaks of cloud.",
+    "The front of a pink-red building with rows of curved balconies and blue railings. One tall palm tree stands in front of it against a bright blue sky.",
+    "Looking down at four school desks pushed together. Several hands, some in sleeves, build and hold narrow bars of red, green, blue and yellow blocks.",
+    "In an outdoor crowd, a child seen from behind wears a graduation cap and a gray robe. Around them, people hold hand-made signs, one with the word LOVE.",
+    "A white round button pinned to a green plaid shirt. It reads \"You are\", then a blank line, then \"(adjective)\" and an exclamation mark.",
+    "A dimly lit indoor wrestling ring under bright stage lights. Wrestlers and a referee are in the ring, and the dark shapes of spectators fill the foreground.",
+    "A wooden A-frame whiteboard covered in children's handwriting: swear words in English and Spanish, some partly hidden with asterisks. A trampoline and a blue woven rug are behind it.",
+    "A Day of the Dead altar on a table draped with a striped woven blanket. It holds painted sugar skulls, yellow marigolds, candles, framed photos and papers, with cut-paper banners hanging above.",
+    "A woman in a blue top, black pants and silver flats lies on a tile floor. A sheet of paper partly covers her face, and papers are scattered all around her."
+  ];
+  var showDesc = false;
+  function loadSamples(){ photos = NAMES.map(function(n, i){ return {src: "photos/p" + (i < 9 ? "0" : "") + (i+1) + ".jpg", name: n, desc: DESC[i], sample: false}; }); uploaded = false; }
+  loadSamples();
+
+  function renderDeck(){
+    var d = $("deck"); d.innerHTML = "";
+    prompts.forEach(function(t, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "card"; b.setAttribute("aria-pressed", String(i === selP));
+      b.setAttribute("aria-label", i === selP ? "Prompt card " + (i+1) + ": " + t : "Prompt card " + (i+1) + ", face down");
+      b.innerHTML = '<span class="n">'+(i+1)+'</span><span class="hint">Tap to flip</span><span class="t"></span>';
+      b.querySelector(".t").textContent = t + "…";
+      b.onclick = function(){ selP = i; renderDeck(); renderPrint(); };
+      d.appendChild(b);
+    });
+  }
+  function renderGallery(){
+    var g = $("gallery"); g.innerHTML = ""; g.className = showDesc ? "gallery showd" : "gallery";
+    photos.forEach(function(p, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "thumb"; b.setAttribute("aria-pressed", String(i === selI));
+      b.setAttribute("aria-label", p.desc ? p.name + ". " + p.desc : p.name);
+      var im = document.createElement("img"); im.src = p.src; im.alt = ""; im.loading = "lazy";
+      b.appendChild(im);
+      if (showDesc){ var d = document.createElement("div"); d.className = "d"; d.textContent = p.desc || p.name; b.appendChild(d); }
+      b.onclick = function(){ selI = i; renderGallery(); renderPrint(); };
+      g.appendChild(b);
+    });
+  }
+  function sentence(){
+    var stem = selP >= 0 ? prompts[selP] + "…" : "";
+    return stem + " [photo] because " + $("because").value.trim();
+  }
+  function renderPrint(){
+    var stem = $("pvStem");
+    if (selP >= 0){ stem.textContent = prompts[selP] + "…"; stem.className = "stem"; }
+    else { stem.textContent = "Pick a prompt card"; stem.className = "stem empty"; }
+    var fr = $("pvFrame"); fr.innerHTML = "";
+    if (selI >= 0){ var im = document.createElement("img"); im.src = photos[selI].src; im.alt = photos[selI].desc || photos[selI].name; fr.appendChild(im); fr.style.border = "1px solid var(--line)"; }
+    else { fr.textContent = "Pick a photo"; fr.style.border = ""; }
+    var pd = $("pvDesc");
+    if (showDesc && selI >= 0 && photos[selI].desc){ pd.innerHTML = "<b>Photo description</b>"; pd.appendChild(document.createTextNode(photos[selI].desc)); pd.hidden = false; } else { pd.hidden = true; }
+    var txt = $("because").value.trim(), en = $("pvEnd");
+    en.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = "because "; en.appendChild(b);
+    if (txt) en.appendChild(document.createTextNode(txt)); else { var ph = document.createElement("span"); ph.className = "ph"; ph.textContent = "your words go here"; en.appendChild(ph); }
+    en.className = txt ? "ending" : "ending empty";
+    var who = $("who").value.trim();
+    $("pvBy").textContent = who ? "by " + who : "";
+    var ready = selP >= 0 && selI >= 0 && txt.length > 0;
+    $("post").disabled = !ready; $("copy").disabled = !ready;
+    $("count").textContent = $("because").value.length + " / 140";
+  }
+  function renderWall(){
+    var w = $("wall"); w.innerHTML = "";
+    $("wallCount").textContent = wall.length ? "(" + wall.length + ")" : "";
+    $("clearWall").style.display = wall.length ? "" : "none";
+    if (!wall.length){
+      var e = document.createElement("div"); e.className = "emptywall";
+      e.textContent = "Nothing here yet. Finished sentences land on this wall so the whole class can see them."; w.appendChild(e); return;
+    }
+    wall.slice().reverse().forEach(function(p){
+      var a = document.createElement("article"); a.className = "post";
+      var im = document.createElement("img"); im.src = p.src; im.alt = p.photoName;
+      var c = document.createElement("div"); c.className = "cap";
+      if (showDesc && p.desc){ var pdd = document.createElement("div"); pdd.className = "desc"; pdd.innerHTML = "<b>Photo description</b>"; pdd.appendChild(document.createTextNode(p.desc)); c.appendChild(pdd); }
+      var s = document.createElement("div"); s.className = "s"; s.textContent = p.stem;
+      var e = document.createElement("div"); e.className = "e"; var bb = document.createElement("b"); bb.textContent = "because "; e.appendChild(bb); e.appendChild(document.createTextNode(p.text));
+      c.appendChild(e);
+      if (p.who){ var wh = document.createElement("div"); wh.className = "who"; wh.textContent = "by " + p.who; c.appendChild(wh); }
+      var rm = document.createElement("button"); rm.type = "button"; rm.className = "rm"; rm.textContent = "Remove";
+      rm.onclick = function(){ wall = wall.filter(function(x){ return x !== p; }); renderWall(); };
+      c.appendChild(rm);
+      a.appendChild(s); a.appendChild(im); a.appendChild(c); w.appendChild(a);
+    });
+  }
+
+  $("showDesc").addEventListener("change", function(e){ showDesc = e.target.checked; renderGallery(); renderPrint(); renderWall(); });
+  $("because").addEventListener("input", renderPrint);
+  $("who").addEventListener("input", renderPrint);
+  $("randomCard").onclick = function(){ if (!prompts.length) return; var n; do { n = Math.floor(Math.random()*prompts.length); } while (prompts.length > 1 && n === selP); selP = n; renderDeck(); renderPrint(); };
+
+  $("post").onclick = function(){
+    if ($("post").disabled) return;
+    wall.push({stem: prompts[selP] + "…", src: photos[selI].src, photoName: photos[selI].desc || photos[selI].name, desc: photos[selI].desc || "", text: $("because").value.trim(), who: $("who").value.trim()});
+    selP = -1; selI = -1; $("because").value = "";
+    renderDeck(); renderGallery(); renderPrint(); renderWall();
+    $("postStatus").textContent = "Added. Grab another card whenever you like.";
+    $("wall").scrollIntoView({behavior: "smooth", block: "start"});
+  };
+  $("copy").onclick = function(){
+    var t = sentence();
+    try { navigator.clipboard.writeText(t).then(function(){ $("postStatus").textContent = "Copied."; }, function(){ $("postStatus").textContent = "Copy was blocked. Select the text in the box on this page instead."; }); }
+    catch(e){ $("postStatus").textContent = "Copy was blocked. Select the text in the box on this page instead."; }
+  };
+  var armed = false;
+  $("clearWall").onclick = function(){
+    if (!armed){ armed = true; $("clearWall").textContent = "Click again to clear everything"; setTimeout(function(){ armed = false; $("clearWall").textContent = "Clear the wall"; }, 3500); return; }
+    armed = false; wall = []; $("clearWall").textContent = "Clear the wall"; renderWall();
+  };
+
+  function addFiles(list){
+    var imgs = Array.prototype.filter.call(list, function(f){ return /^image\//.test(f.type); });
+    if (!imgs.length){ $("photoStatus").textContent = "Those files are not images. Choose JPG, PNG, GIF or WebP files."; return; }
+    if (!uploaded){ photos = []; selI = -1; uploaded = true; }
+    imgs.forEach(function(f){ photos.push({src: URL.createObjectURL(f), name: f.name.replace(/\.[^.]+$/, ""), sample: false}); });
+    $("photoStatus").textContent = photos.length + " photos ready.";
+    renderGallery(); renderPrint();
+  }
+  $("files").addEventListener("change", function(e){ addFiles(e.target.files); e.target.value = ""; });
+  var drop = $("drop");
+  ["dragenter","dragover"].forEach(function(n){ drop.addEventListener(n, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(n){ drop.addEventListener(n, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function(e){ if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
+  $("clearPhotos").onclick = function(){ loadSamples(); selI = -1; $("photoStatus").textContent = "Original 13 photos restored."; renderGallery(); renderPrint(); };
+
+  $("promptText").value = prompts.join("\n");
+  $("savePrompts").onclick = function(){
+    var list = $("promptText").value.split("\n").map(function(s){ return s.replace(/[….]+\s*$/, "").trim(); }).filter(Boolean);
+    if (!list.length){ $("promptStatus").textContent = "Add at least one prompt."; return; }
+    prompts = list; selP = -1;
+    try { localStorage.setItem(KEY, JSON.stringify(prompts)); } catch(e){}
+    $("promptStatus").textContent = prompts.length + " cards ready.";
+    renderDeck(); renderPrint();
+  };
+  $("resetPrompts").onclick = function(){
+    prompts = STARTER.slice(); selP = -1; $("promptText").value = prompts.join("\n");
+    try { localStorage.removeItem(KEY); } catch(e){}
+    $("promptStatus").textContent = "Original prompts restored."; renderDeck(); renderPrint();
+  };
+
+  renderDeck(); renderGallery(); renderPrint(); renderWall();
+})();
+</script>
+</body>
+</html>
